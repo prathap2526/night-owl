@@ -1,0 +1,13 @@
+question_no,question,answer,notes
+1,Delivered orders after cleaning (all 16 weeks),316981,"Excludes test orders, duplicates on (order_id, status), CANCELLED, and REFUNDED rows."
+2,Net GMV by city since launch (ranked),"1. Bengaluru: Rs. 32,123,771.74 | 2. Mumbai: Rs. 29,164,027.49 | 3. Gurugram: Rs. 17,017,372.66 | 4. Hyderabad: Rs. 16,815,852.52",Delivered GMV plus negative refund GMV (since 2026-09-28 00:00 IST).
+3,Share of orders since launch that are night orders (%),16.89%,29343 night orders out of 173726 delivered orders since launch.
+4,Average order value (GMV) for night and day orders since launch,Night: Rs. 475.08 | Day: Rs. 575.30,Mean gross GMV per delivered order (before refunds and discounts).
+5,On-time % for night and day orders since launch,Night: 80.31% | Day: 66.58%,Delivered within promised_minutes (delivered_minutes <= promised_minutes).
+6,"Contribution margin per order (night vs day, since launch)",Night: Rs. -21.52 | Day: Rs. 97.17,"Includes Rs. 2,060,800 night store cost (896 store-nights x Rs. 2,300). Assumption: refunds NOT subtracted."
+7,City with the most negative contribution margin per night order,Hyderabad (Rs. -52.14 / night order),Hyderabad: Rs. -52.14 | Gurugram: Rs. -50.65 | Mumbai: Rs. -9.41 | Bengaluru: Rs. -1.77
+8,Night repeat rate (>= 2 night orders since launch),85.72%,7687 repeat customers out of 8968 unique night customers.
+9,Refund rate (refunded GMV % of GMV) for night and day since launch,Night: 2.72% | Day: 1.81%,Refund rows matched by base_order_id (order_id without -R).
+10,Duplicate order rows removed,3702,"3,685 non-test duplicates + 17 duplicates within is_test = TRUE rows = 3,702 raw duplicates on (order_id, status)."
+11,Raw rows with timestamps in UTC,102224,All legacy_pos rows end in Z (UTC) and were shifted +5h 30m to IST.
+12,Experiment: night orders per assigned user & % lift,free_delivery: 0.7467 | control: 0.6501 | lift: 14.85%,free_delivery: 15754 orders / 21098 users; control: 13589 orders / 20902 users.

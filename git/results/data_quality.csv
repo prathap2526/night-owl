@@ -1,0 +1,11 @@
+step_order,metric,row_count,notes
+1,raw_rows_total,340249,Total rows loaded from orders.csv
+2,utc_rows_legacy_pos,102224,Raw rows from legacy_pos stamped in UTC (converted +5h 30m to IST)
+3,non_standard_city_rows,102359,Raw rows whose city did not match Bengaluru/Mumbai/Gurugram/Hyderabad exactly
+4,duplicate_rows_all_raw,3702,"Extra rows sharing (order_id, status) across all raw rows (matches Q10)"
+5,test_rows_removed,917,Rows flagged is_test = TRUE (includes 17 duplicates on test orders)
+6,duplicate_rows_after_test_removal,3685,"Extra non-test rows sharing (order_id, status) removed during dedup"
+7,clean_rows_total,335647,All cleaned rows (DELIVERED + REFUNDED + CANCELLED)
+8,clean_delivered_orders,316981,"Expected 316,981 delivered orders"
+9,clean_refund_rows,10005,Negative refund rows linked by base_order_id
+10,clean_cancelled_rows,8661,Cancelled orders excluded from delivered analysis
